@@ -126,7 +126,7 @@ impl crate::Instance for Instance {
         window_handle: raw_window_handle::RawWindowHandle,
     ) -> Result<Surface, crate::InstanceError> {
         match window_handle {
-            #[cfg(any(target_os = "ios", target_os = "visionos"))]
+            #[cfg(any(target_os = "ios", target_os = "visionos", target_os = "tvos"))]
             raw_window_handle::RawWindowHandle::UiKit(handle) => {
                 Ok(unsafe { Surface::from_view(handle.ui_view.cast()) })
             }
